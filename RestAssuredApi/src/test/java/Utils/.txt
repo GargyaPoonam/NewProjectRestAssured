@@ -1,0 +1,28 @@
+ObjectMapper mapper = new ObjectMapper();
+JsonNode root = mapper.readtree(new file("data.json"));
+Stack<JsonNode> stack = new Stack<>();
+stack.push();
+while(!stack.isEmpty()){
+JsonNode node =stack.pop();
+if( node.isObject()){
+Iterator<Map.Entry<Object, JsonNode>> fields = node.fields();
+while(fields.hasNext()){
+Map.Entry<Object, JsonNode> entry = fields.next();
+String key = entry.getKey();
+JsonNode value =entry.getValue();
+System.out.priintln(key +"" value);
+stack.push(value);
+else if(node.isArray(){
+for(JsonNode item :node){
+stack.push(item);
+}}
+else{
+System.out.println(node.asText();
+}
+
+
+
+
+
+
+

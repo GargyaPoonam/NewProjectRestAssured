@@ -1,0 +1,43 @@
+package InterviewPractice;
+
+public class Palindrome {
+
+	public static void main(String[] args) {
+		palindrome(1001);	
+		isPrimeNumber(8);
+	}
+	
+	public static void palindrome(int num) {
+		int rev =0;
+		int temp =num;
+		while(num!=0) {
+			rev= rev*10+ num%10; 
+			num =num/10;
+		}
+		if(rev==temp) {
+		System.out.println("number is palindrom");	
+		}else {
+			System.out.println("number is not palindrome");
+		}
+	}
+	
+	public static boolean isPrimeNumber(int num) {
+		boolean isprime =false;
+		if(num<=1) {
+			return isprime;
+		}
+	 for(int i =2; i*i<=num; i++) {
+		 if(num%i ==0) {
+			return isprime; 
+		 }
+	 }
+	if(isprime) {
+		System.err.println("number is not prime");
+		
+	}else {
+		System.out.println("number is prime");
+	}
+	
+	 return !isprime;
+	}
+}

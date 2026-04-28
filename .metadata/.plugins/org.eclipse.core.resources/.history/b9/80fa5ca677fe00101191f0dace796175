@@ -1,0 +1,19 @@
+package Clients;
+
+import io.restassured.response.Response;
+import static io.restassured.RestAssured.*;
+
+import io.restassured.http.ContentType;
+
+public class LoginJsp {
+	
+	Response loginResponse =
+		    given()
+		        .contentType(ContentType.URLENC)
+		        .formParam("username", "bss_akushwaha")
+		        .formParam("password", "Reset1234")
+		    .when()
+		        .post("/j4/login.jsp");
+
+
+}

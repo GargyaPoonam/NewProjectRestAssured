@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;RestAssuredApi/src/test/resources/log4j2.xml&apos; to &apos;log4j.xml&apos;" description="Rename resource &apos;log4j2.xml&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/test/resources/log4j2.xml" name="log4j.xml" stamp="1768988946954" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;RestAssuredApi/src/test/resources/log4j.xml&apos; to &apos;log4j2.xml&apos;" description="Rename resource &apos;log4j.xml&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/test/resources/log4j.xml" name="log4j2.xml" stamp="1768989077603" updateReferences="true"/>
+</session>

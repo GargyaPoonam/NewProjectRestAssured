@@ -1,0 +1,46 @@
+package Tests;
+
+public class practice2 {
+	
+	public static boolean isPrime(int n) {
+		if(n<=1) {
+			return false;
+		}
+		for(int i =2; i<Math.sqrt(n); i++) {
+			if(n%i ==0) {
+				return false;
+			}
+		}
+		return true;
+		
+	}
+
+	public static boolean isPrimeNumber(int n, int i) {
+		if(n<=1) return false;
+		if(i>Math.sqrt(n)) return true;
+		if(n%i ==0) return false;
+		return isPrimeNumber(n,i);
+	}
+	public static void main(String[] args) {
+
+	}
+	
+	public static boolean isPalindrom(int n) {
+		int original =n;
+		int sum =0;
+		while(n>0) {
+			sum+=n%10;
+			n/=10;
+		}
+		return original ==sum;
+	}
+	public static boolean isPalindromNumber(int n, int original,int rev) {
+		if(original ==0) {
+			original =n;
+		}
+		if(n==0) {
+			return original ==rev;
+		}
+		return isPalindromNumber(n/10, original,rev+=n*10);
+	}
+}

@@ -1,0 +1,13 @@
+package Clients;
+
+import org.testng.annotations.Test;
+
+public class GetApiPractice {
+	
+	
+	@Test
+	public void getApi() {
+		
+	}
+
+}

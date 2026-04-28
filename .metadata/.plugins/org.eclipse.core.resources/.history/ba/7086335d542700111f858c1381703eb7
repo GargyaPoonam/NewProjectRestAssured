@@ -1,0 +1,16 @@
+package parctice;
+
+import java.util.Arrays;
+
+public class Practice {
+	public static int [] sortAray() {
+		int array[] = {1,0,3,0,2,0,4,5,2,6,1,71,81,91,1};
+		Arrays.sort(array);
+	 return array;	
+	}
+	
+	public static void main(String[] args) {
+		System.out.println(Arrays.toString( sortAray()));
+	}
+
+}

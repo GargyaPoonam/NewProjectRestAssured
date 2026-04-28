@@ -1,0 +1,69 @@
+package Utils;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.File;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.testng.annotations.Test;
+
+
+public class Excelreadwrite {
+	
+	@Test
+	public void getCellData() throws IOException {
+		String windowFileLocation ="D:\\SeleniumAutomation\\DataFiles\\GlobalVariablesNewUI.xlsx";
+
+		FileInputStream file = new FileInputStream(new File(windowFileLocation));
+		XSSFWorkbook wb = new XSSFWorkbook(file);
+		XSSFSheet sheet = wb.getSheet("GlobalVariablesNewUI");
+		for(Row row : sheet) {
+			for(Cell cell :row) {
+				System.out.print(getCellValue(cell)+" ");
+			}
+			System.out.println();
+		}
+			
+	}
+	
+	public static String getCellValue(Cell cell) {
+		if(cell ==null) {
+			return "";
+		}
+		switch (cell.getCellType()) {
+		case STRING :
+			return cell.getStringCellValue();
+		case NUMERIC:
+			if(DateUtil.isCellDateFormatted(cell)) {
+				return cell.getDateCellValue().toString();
+			}
+			else {
+				return String.valueOf(cell.getNumericCellValue());
+			}
+		case BOOLEAN:
+			return String.valueOf(cell.getBooleanCellValue());
+		case FORMULA:
+			return String.valueOf(cell.getCellFormula());
+		case BLANK:
+		return "";
+		default:
+			return "";
+		
+		
+		}
+	}
+	
+	public void setCellData() throws FileNotFoundException {
+		FileOutputStream fis = new FileOutputStream(new File(""));
+		XSSFWorkbook wb = new XSSFWorkbook();
+		XSSFSheet sheet = wb.createSheet("GlobalVariablesNewUI");
+	}
+
+}
+

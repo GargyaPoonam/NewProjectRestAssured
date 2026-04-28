@@ -1,0 +1,43 @@
+package Clients;
+import java.util.*;
+import org.testng.annotations.Test;
+
+import BaseTest.BaseClass;
+import io.restassured.response.Response;
+import io.restassured.http.ContentType;
+import static io.restassured.RestAssured.*;
+
+public class POCreationethod  extends BaseClass{
+	
+	@Test
+	public void createPO() {
+		Map<String, Object> poParams =
+		        POQueryParamBuilder.buildPOParams(
+		            641,
+		            931,
+		            "PO",
+		            1,
+		            781,
+		            "ORDER_GUIDE",
+		            0,
+		            0,
+		            "<SUPPLIER>781</SUPPLIER><AMT>100</AMT><TRX_CURRENCY></TRX_CURRENCY>",
+		            0,
+		            6200000000L,
+		            "01/24/2026 16:11:24",
+		            "seperate"
+		        );
+
+		Response response =
+		    given()
+		    .cookie("JSESSIONID", "8A323C517DA9F66027F8E8C88320C981.tc-1")
+		    		   .cookie("J4SessionID", "717262162808217749487564165746142000673693716895148789317036164988556725356")
+)
+		        .contentType(ContentType.URLENC)
+		        .queryParams(poParams)
+		    .when()
+		        .post("/j4/POCreate.jsp");
+
+	}
+
+}

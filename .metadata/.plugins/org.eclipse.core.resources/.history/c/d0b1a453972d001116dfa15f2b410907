@@ -1,0 +1,16 @@
+package Clients;
+
+import org.testng.annotations.Test;
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+public class GetApiPractice {
+	
+	
+	@Test
+	public void getApi() {
+		
+		given().baseUri("").when().get().then().statusCode(200).Body("user.id",equalTo(2));
+	}
+
+}

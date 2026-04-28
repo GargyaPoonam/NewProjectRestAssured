@@ -1,0 +1,10 @@
+package InterviewPractice;
+
+public class findMaxMinNumber {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

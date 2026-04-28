@@ -1,0 +1,52 @@
+package Clients;
+
+import static io.restassured.RestAssured.given;
+
+import org.testng.annotations.Test;
+
+import Utils.JsonUtils;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+
+public class getAPiPractice1 {
+	String token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1ZjFkNjdhNDAzZjRjNDFkMmNlM2RiZGIiLCJpZCI6IjVmMWQ2N2E0MDNmNGM0MWQyY2UzZGJkYiIsImVtYWlsIjoiYW1pdHlhZGF2QHJlYWwxMS5jb20iLCJpYXQiOjE3NzUwMjg0MTYsImV4cCI6MTc3NjMyNDQxNn0.O2a6P3RPBJd_vYuGdv31hQ1QRJ_z8-z0siyfXoZvU44";
+
+//	@Test
+	public void validateJsonSchema() {
+		RestAssured.baseURI ="http://65.0.225.210:3005";
+
+		Response resp = given().header("token", token)
+				.header("Content-Type", "application/json")
+				.queryParam("page", 1)
+				.queryParam("size", 30)
+				.queryParam("mobile", "2223334441")
+				.when().get("/api/v1/users/list");
+		
+		JsonUtils.validateJsonSchema(resp, "userSchema.json");
+	}
+	@Test(enabled =false)
+	 public void getApi() {
+		 RestAssured.given().log().all().baseUri("http://65.0.225.210:3005")
+		 .header("token",token)
+		 .header("content-type","application/json")
+		 .queryParam("page",1)
+		 .queryParam("size", 30)
+		 .queryParam("mobile", "4444455555")
+		 .when().get("/api/v1/users/list")
+		 .then().log().all().statusCode(200);
+	 }
+	
+	@Test
+	public void GetuserName() {
+		Response response =RestAssured.given().baseUri("")
+				.header("token",token)
+				.header("content-type","application/json")
+				.queryParam("page",1)
+				 .queryParam("size", 30)
+				 .queryParam("mobile", "4444455555")
+				 .when().get("/api/v1/users/list");
+		String username = JsonUtils.extractString(response,"result[0].email");//response.jsonPath().getString("result[0].email");
+		System.out.println(username);
+				 
+	}
+}

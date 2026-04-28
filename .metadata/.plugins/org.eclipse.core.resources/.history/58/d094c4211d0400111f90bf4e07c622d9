@@ -1,0 +1,24 @@
+package Clients;
+
+import io.restassured.response.Response;
+import static io.restassured.RestAssured.*;
+
+import org.jsoup.nodes.Document;
+import org.jsoup.select.Elements;
+import org.jsoup.Jsoup;
+
+public class getATestAutomationlink {
+	Response response;;
+	String BaseURI = "https://www.google.com";
+	String q="Automation+Testing&sca_esv=f20a71d25da966d7&sxsrf=ANbL-n6GAGnvvLiFHilUVsCs4s06kbJdCA%3A1770465141147&ei=dSeHaZveCKmMseMPstG88AY&biw=1536&bih=826&ved=0ahUKEwjb7MzOqMeSAxUpRmwGHbIoD24Q4dUDCBM&uact=5&oq=Automation+Testing&gs_lp=Egxnd3Mtd2l6LXNlcnAiEkF1dG9tYXRpb24gVGVzdGluZzIKECMYgAQYJxiKBTILEAAYgAQYkQIYigUyCxAAGIAEGJECGIoFMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyBRAAGIAEMgoQABiABBhDGIoFSMEzUIMDWPctcAJ4AZABA5gBsAGgAcQYqgEEMC4yMrgBA8gBAPgBAZgCFaACkxaoAhTCAgoQABiwAxjWBBhHwgINEAAYgAQYsAMYQxiKBcICCxAAGIAEGJIDGIoFwgIIEAAYgAQYsQPCAg0QIxiABBgnGIoFGOoCwgITEC4YgAQY0QMYxwEYJxiKBRjqAsICBxAjGCcY6gLCAhYQABiABBhDGLQCGOcGGIoFGOoC2AEBwgITEC4YgAQYsQMY0QMYQxjHARiKBcICEBAuGIAEGNEDGEMYxwEYigXCAgoQLhiABBhDGIoFwgIQEC4YgAQYsQMYQxiDARiKBcICDRAAGIAEGLEDGEMYigXCAg4QLhiABBjHARiOBRivAcICDRAAGIAEGLEDGBQYhwLCAhEQLhiABBixAxjRAxiDARjHAcICChAAGIAEGBQYhwKYAwnxBTpezgevbHa6iAYBkAYKugYGCAEQARgBkgcEMi4xOaAH4rIBsgcEMC4xObgHgxbCBwgwLjEuMTkuMcgHaIAIAA&sclient=gws-wiz-serp";
+	@Test
+	public void getATestAutomationlink() {
+		response = given()
+				.when()
+				.queryParam("q", q)
+				.get("/search");
+ Document doc =Jsoup.parse(response.asString());
+ Elements link =doc.select("span:conatins(https://www.staragile.com)");
+	}
+
+}
